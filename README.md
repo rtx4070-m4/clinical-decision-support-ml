@@ -1,2 +1,14 @@
-# clinical-decision-support-ml
-An end-to-end healthcare data analytics pipeline for disease phenotyping using machine learning, multivariate analysis, and visualization. Includes preprocessing, outlier detection, dimensionality reduction, predictive modeling, and interactive dashboards.
+
+# PRO Healthcare Big Data Pipeline
+
+## Run
+docker-compose up --build
+
+## Features
+- Kafka streaming (IoT + EHR)
+- Spark Medallion (Bronze/Silver/Gold)
+- ML anomaly detection
+- Streamlit dashboard
+
+## Dashboard
+http://localhost:8501

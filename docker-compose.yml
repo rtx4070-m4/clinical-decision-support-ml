@@ -1,0 +1,46 @@
+
+version: '3.8'
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+  kafka:
+    image: confluentinc/cp-kafka:latest
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+
+  spark:
+    image: bitnami/spark:latest
+    volumes:
+      - ./:/app
+    command: spark-submit /app/spark/streaming.py
+    depends_on:
+      - kafka
+
+  producer_iot:
+    build: .
+    command: python kafka/producer_iot.py
+    depends_on:
+      - kafka
+
+  producer_ehr:
+    build: .
+    command: python kafka/producer_ehr.py
+    depends_on:
+      - kafka
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      - spark

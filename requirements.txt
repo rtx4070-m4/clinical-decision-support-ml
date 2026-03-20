@@ -1,0 +1,9 @@
+
+pyspark==3.5.0
+kafka-python
+pandas
+numpy
+scikit-learn
+streamlit
+delta-spark
+joblib
